@@ -1,0 +1,49 @@
+nombre | resultado | detectado_por | descripcion | primer_fallo
+b0_mas_1 | KILLED | scoreboard | coeficiente B0 + 1 LSB | [TB][ERR][t01_golden] t=6475000 muestra 1: salida=775 esperado(bit-exacto)=774
+d1_menos_1 | KILLED | scoreboard | coeficiente D1 - 1 LSB | [TB][ERR][t01_golden] t=6475000 muestra 1: salida=775 esperado(bit-exacto)=774
+e2_mas_1 | KILLED | scoreboard | coeficiente E2 + 1 LSB | [TB][ERR][t01_golden] t=6475000 muestra 1: salida=775 esperado(bit-exacto)=774
+d1_e2_intercambiados | KILLED | scoreboard | se usan D1 y E2 al reves | [TB][ERR][t01_golden] t=5205000 muestra 2: salida=957 esperado(bit-exacto)=956
+producto_truncado | KILLED | scoreboard | el producto D1*y / E2*y se TRUNCA (no se redondea) | [TB][ERR][t01_golden] t=8955000 muestra 6: salida=152 esperado(bit-exacto)=151
+redondeo_producto_mal | KILLED | scoreboard | constante de redondeo del producto = 2^CD en vez de 2^(CD-1) | [TB][ERR][t01_golden] t=7095000 muestra 3: salida=570 esperado(bit-exacto)=571
+salida_truncada | KILLED | scoreboard | la salida se trunca (floor) en vez de redondear | [TB][ERR][t01_golden] t=5205000 muestra 1: salida=973 esperado(bit-exacto)=974
+redondeo_salida_mal | KILLED | scoreboard | constante de redondeo de la salida = 2^(FR-2) | [TB][ERR][t01_golden] t=5205000 muestra 1: salida=973 esperado(bit-exacto)=974
+z1_sin_doble | KILLED | scoreboard | z1' = z1 + z2 - t1 (falta el factor 2) | [TB][ERR][t00_smoke] t=725000 flt_clip=1 esperado 0
+z1_signo_t1 | KILLED | scoreboard | z1' = 2 z1 + z2 + t1 | [TB][ERR][t01_golden] t=5205000 flt_clip=1 esperado 0
+z2_signo_t2 | KILLED | scoreboard | z2' = -t2 - z1 | [TB][ERR][t01_golden] t=5205000 muestra 2: salida=921 esperado(bit-exacto)=956
+z2_mas_z1 | KILLED | SVA | z2' = t2 + z1 | [SVA] a_range_z1 violada t=265000
+y_con_z2 | KILLED | scoreboard | y = p + z2 | [TB][ERR][t00_smoke] t=725000 flt_clip=1 esperado 0
+zw_estrecho | KILLED | scoreboard | estado con 2 bits menos de cabeza (desborda en el peor caso) | [TB][ERR][t05_worst] t=2273085000 muestra 9: salida=-2048 esperado(bit-exacto)=2047
+prime_signo | KILLED | SVA | prime: z1 = +p | [SVA] a_range_z1 violada t=265000
+prime_sin_y0 | KILLED | SVA | prime sin forzar y = 0 | [SVA] a_prime_zero violada t=135000
+prime_en_todas | KILLED | scoreboard | prime en TODAS las muestras de la ventana | [TB][ERR][t02_freq] t=523625000 muestra 1: salida=0 esperado(bit-exacto)=9
+prime_nunca_tras_hueco | KILLED | scoreboard | no se re-inicializa tras un hueco largo | [TB][ERR][t03_policy] t=2041585000 flt_primed=0 esperado 1
+prime_antes_de_tiempo | KILLED | scoreboard | se re-inicializa un hueco antes (REPRIME_WIN-1) | [TB][ERR][t03_policy] t=2032805000 flt_primed=1 esperado 0
+puente_con_ceros | KILLED | scoreboard | el puente alimenta ceros en vez de x_last | [TB][ERR][t03_policy] t=2017105000 muestra 0: salida=22 esperado(bit-exacto)=-34
+puente_nunca | KILLED | SVA | nunca hay puente (todo hueco congela el estado) | [SVA] a_mode_policy violada t=2015875000
+puente_un_hueco_menos | KILLED | SVA | el puente cubre un hueco menos | [SVA] a_mode_policy violada t=2031575000
+puente_un_hueco_mas | KILLED | SVA | el puente cubre un hueco mas (no cambia NINGUNA salida: ese estado se descarta al re-inicializar; solo lo ve la asercion de politica a_mode_policy) | [SVA] a_mode_policy violada t=2040355000
+xlast_siempre | KILLED | scoreboard | x_last se actualiza tambien con ventanas invalidas | [TB][ERR][t03_policy] t=2017105000 muestra 0: salida=-241 esperado(bit-exacto)=-34
+xlast_primera | KILLED | scoreboard | x_last = primera muestra de la ventana | [TB][ERR][t03_policy] t=2017105000 muestra 0: salida=-30 esperado(bit-exacto)=-34
+gap_no_se_pone_a_cero | KILLED | scoreboard | el contador de invalidas no se borra con una valida | [TB][ERR][t03_policy] t=2042855000 flt_primed=1 esperado 0
+gap_sin_saturar | KILLED | SVA | el contador de invalidas no satura | [SVA] a_gap_range violada t=2049755000
+valid_q_siempre | KILLED | SVA | toda ventana se trata como valida | [SVA] a_accept_mode violada t=2015875000
+invalida_actualiza_estado | KILLED | SVA | en modo SKIP el estado se actualiza igualmente | [SVA] a_skip_frozen violada t=2040405000
+invalida_escribe_datos | KILLED | SVA | las ventanas invalidas sobreescriben flt_data | [SVA] a_notreal_data violada t=2015925000
+clip_hi_ge | KILLED | scoreboard | saturacion alta: > pasa a >= | [TB][ERR][t04_clip] t=2200035000 flt_clip=1 esperado 0
+clip_lo_le | KILLED | scoreboard | saturacion baja: < pasa a <= | [TB][ERR][t04_clip] t=2205825000 flt_clip=1 esperado 0
+clip_flag_sin_lo | KILLED | scoreboard | el flag de saturacion ignora el lado bajo | [TB][ERR][t04_clip] t=2095685000 flt_clip=0 esperado 1
+sin_saturacion | KILLED | scoreboard | la salida envuelve en vez de saturar | [TB][ERR][t04_clip] t=2093135000 muestra 0: salida=-37 esperado(bit-exacto)=2047
+sat_max_menos_1 | KILLED | scoreboard | satura a OUT_MAX-1 | [TB][ERR][t04_clip] t=2093135000 muestra 0: salida=2046 esperado(bit-exacto)=2047
+clip_acc_no_se_borra | KILLED | scoreboard | clip_acc no se borra al aceptar una ventana | [TB][ERR][t04_clip] t=2248215000 flt_clip=1 esperado 0
+clip_flag_sin_cualificar | KILLED | scoreboard+SVA | flt_clip no se cualifica con valid/corrupt | [SVA] a_clip_valid violada t=2670115000
+primed_flag_sin_cualificar | KILLED | scoreboard+SVA | flt_primed no se cualifica con valid/corrupt | [SVA] a_primed_result violada t=31597305000
+overrun_sin_pulso | KILLED | SVA | el overrun no genera flt_overrun | [SVA] a_overrun violada t=2649035000
+overrun_no_corrompe | KILLED | scoreboard | el overrun no marca la ventana como corrupta | [TB][ERR][t07_overrun] t=2649635000 flt_valid=1 esperado 0
+overrun_solo_hasta_U | KILLED | scoreboard | el overrun en el ultimo estado U no corrompe (si corrompe: win_data ya cambio) | [TB][ERR][t07_overrun] t=2670115000 flt_valid=1 esperado 0
+corrupto_sin_invalidar | KILLED | scoreboard+SVA | una ventana corrupta sale con flt_valid | [SVA] a_corrupt_done violada t=2649635000
+corrupto_no_reprime | KILLED | SVA | tras una ventana corrupta el estado no se invalida | [SVA] a_corrupt_done violada t=2649635000
+corrupt_no_se_borra | KILLED | scoreboard | corrupt no se borra al aceptar | [TB][ERR][t07_overrun] t=2652205000 flt_valid=0 esperado 1
+una_muestra_menos | KILLED | SVA | se procesan WIN_N-1 muestras | [SVA] a_u_next violada t=665000
+reset_sin_primed | KILLED | SVA | primed no se reinicia con el reset | [SVA] a_reset_vals violada t=2615000
+EQUIV_reset_sin_z | SOBREVIVE |  | (EQUIVALENTE esperado) z1/z2 no se reinician: tras el reset primed=0 y el prime los sobrescribe | 
+EQUIV_reset_sin_gap | SOBREVIVE |  | (EQUIVALENTE esperado) gap_cnt no se reinicia: con primed=0 no se usa y la 1.a valida lo borra | 

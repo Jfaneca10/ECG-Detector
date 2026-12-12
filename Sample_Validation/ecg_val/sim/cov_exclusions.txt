@@ -1,0 +1,8 @@
+# tipo | regex sobre "fichero:linea [objeto]" | justificacion
+# (cada exclusion DEBE justificar por que el punto es inalcanzable por construccion)
+# @LINE(texto) se sustituye por el numero de la linea del RTL que contiene ese texto.
+line   | ecg_sample_validator\.sv:@LINE(default: st <= ST_WARMUP) \[case\]$                  | rama `default` de la FSM: el estado 2'b11 no puede existir (a_st_legal lo comprueba cada ciclo con SVA). Es codigo defensivo; solo se cubriria inyectando un fallo (force)
+toggle | \[absdiff\[12\]\]                                       | MSB de |a-b|: con DATA_W bits, |a-b| <= 2^DATA_W-1 -> el bit DATA_W es siempre 0
+toggle | \[slot_cause\[2\]\]                                     | C_GAP nunca se genera a nivel de slot: solo se anade al cerrar la ventana (win_cause)
+toggle | \[cause_acc\[2\]\]                                      | idem: el acumulador de causas por slot nunca lleva C_GAP
+toggle | \[cause_nxt\[2\]\]                                      | idem

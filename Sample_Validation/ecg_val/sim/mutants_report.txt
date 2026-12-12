@@ -1,0 +1,45 @@
+nombre | resultado | detectado_por | descripcion | primer_fallo
+v1_carrera_cierre | KILLED | scoreboard | FIX-1 revertido: el cierre borra los acumuladores del slot que llega a la vez | [TB][ERR][t13_slots_seguidos_en_cierre] t=18273715000 ventana #4 win_nbad=11 esperado=12
+v1_miss_fault_off_by_one | KILLED | scoreboard+SVA | FIX-2 revertido: MISS_FAULT exige N+1 huecos | [SVA] a_missrun_range violada t=1315000
+v1_prev_miss_reset0 | KILLED | scoreboard | FIX-3 revertido: tras el reset se compara contra una muestra previa inventada (0) | [TB][ERR][t02c_primera_muestra_tras_reset_alta] t=58685000 ventana #0 win_cause=0110000 esperado=0100000
+v1_periodo_miss_p_mas_1 | KILLED | scoreboard+SVA | FIX-7 revertido: slots missing cada P+1 ciclos | [SVA] a_miss_spacing violada t=595000
+sat_hi_gt | KILLED | scoreboard | umbral alto: >= pasa a > | [TB][ERR][t07_saturacion] t=18000275000 ventana #4 win_valid=1 esperado=0 (cause dut=0000000 exp=0100001)
+sat_lo_lt | KILLED | scoreboard | umbral bajo: <= pasa a < | [TB][ERR][t07_saturacion] t=18008915000 ventana #7 win_valid=1 esperado=0 (cause dut=0000000 exp=0100001)
+sat_sin_margen | KILLED | scoreboard | SAT_MARGIN ignorado en el umbral alto | [TB][ERR][t07_saturacion] t=18000275000 ventana #4 win_valid=1 esperado=0 (cause dut=0000000 exp=0100001)
+sat_no_es_fallo_duro | KILLED | scoreboard | la saturacion no lleva a RECOV | [TB][ERR][t07_saturacion] t=18000275000 ventana #4 win_nbad=1 esperado=7
+leadoff_sin_causa | KILLED | scoreboard | el lead-off no aparece en win_cause | [TB][ERR][t02b_leadoff_en_calentamiento] t=37595000 ventana #1 win_cause=0100000 esperado=0100010
+leadoff_no_es_fallo_duro | KILLED | scoreboard | el lead-off no lleva a RECOV | [TB][ERR][t08_leadoff] t=18057365000 ventana #4 win_valid=1 esperado=0 (cause dut=0000000 exp=0100000)
+warmup_sin_recarga_leadoff | KILLED | scoreboard+SVA | lead-off en calentamiento no recarga la cuenta | [SVA] a_warm_lo violada t=35665000
+spike_ge | KILLED | scoreboard | spike: > pasa a >= | [TB][ERR][t06_spike] t=17948405000 ventana #4 win_valid=0 esperado=1 (cause dut=0010000 exp=0000000)
+spike_sin_abs | KILLED | scoreboard | spike: sin valor absoluto (saltos negativos no se detectan) | [TB][ERR][t01_reset_y_adc_parado] t=11555000 ventana #3 win_cause=0110000 esperado=0100000
+spike_ignora_prev_miss | KILLED | scoreboard | spike: se evalua tambien tras un hueco | [TB][ERR][t02c_primera_muestra_tras_reset_alta] t=58685000 ventana #0 win_cause=0110000 esperado=0100000
+flat_umbral_mas_1 | KILLED | scoreboard | flat: exige una muestra mas | [TB][ERR][t09_flat] t=18114455000 ventana #4 win_valid=1 esperado=0 (cause dut=0000000 exp=0001000)
+flat_umbral_menos_1 | KILLED | scoreboard | flat: salta una muestra antes | [TB][ERR][t09_flat] t=18111575000 ventana #3 win_valid=0 esperado=1 (cause dut=0001000 exp=0000000)
+flat_no_reinicia_en_hueco | KILLED | scoreboard | flat: la racha sobrevive a un hueco | [TB][ERR][t09_flat] t=18134615000 ventana #11 win_valid=0 esperado=1 (cause dut=0001000 exp=0000000)
+dup_sin_marca | KILLED | scoreboard | el duplicado no marca C_DUP | [TB][ERR][t10_duplicados] t=18170585000 ventana #3 win_valid=1 esperado=0 (cause dut=0000000 exp=1000000)
+min_gap_le | KILLED | scoreboard+SVA | duplicado: < pasa a <= | [SVA] a_accept_data violada t=18179335000
+timeout_tarde | KILLED | scoreboard+SVA | timeout un ciclo tarde | [SVA] a_tmr_range violada t=345000
+dup_no_se_consume | KILLED | scoreboard | dup_pend no se borra al usarlo | [TB][ERR][t10_duplicados] t=18170585000 ventana #3 win_nbad=7 esperado=1
+recov_sin_recarga | KILLED | scoreboard+SVA | RECOV no se recarga ante un nuevo fallo | [SVA] a_recov_rel violada t=3780965000
+warm_flag_solo_en_warmup | KILLED | scoreboard | WARMUP solo se marca en el arranque (no en RECOV) | [TB][ERR][t01_reset_y_adc_parado] t=11555000 ventana #3 win_valid=1 esperado=0 (cause dut=0000000 exp=0100000)
+stall_umbral_menos_1 | KILLED | scoreboard | ADC parado: un hueco antes | [TB][ERR][t05_exhaustivo_mascaras] t=2105405000 ventana #10 win_nbad=12 esperado=3
+stall_no_es_fallo_duro | KILLED | scoreboard | ADC parado no lleva a RECOV | [TB][ERR][t01_reset_y_adc_parado] t=11555000 ventana #3 win_valid=1 esperado=0 (cause dut=0000000 exp=0100000)
+interp_trunca_a_cero | KILLED | scoreboard | promedio truncado hacia 0 en vez de -inf | [TB][ERR][t04_interpolacion_dirigida] t=2053385000 ventana #4 win_data[6]=-96 esperado=-97
+interp_vecino_repetido | KILLED | scoreboard | interpolacion usa dos veces el vecino izquierdo | [TB][ERR][t04_interpolacion_dirigida] t=2050505000 ventana #3 win_data[5]=52 esperado=53
+interp_permite_borde_inicial | KILLED | scoreboard | se acepta hueco en la posicion 0 | [TB][ERR][t04_interpolacion_dirigida] t=2064905000 ventana #8 win_valid=1 esperado=0 (cause dut=0000000 exp=0000100)
+interp_permite_borde_final | KILLED | scoreboard | se acepta hueco en la ultima posicion | [TB][ERR][t04_interpolacion_dirigida] t=2067915000 ventana #9 win_valid=1 esperado=0 (cause dut=0000000 exp=0000100)
+interp_permite_consecutivos | KILLED | scoreboard | se aceptan huecos consecutivos | [TB][ERR][t04_interpolacion_dirigida] t=2059145000 ventana #6 win_valid=1 esperado=0 (cause dut=0000000 exp=0000100)
+interp_max_mas_1 | KILLED | scoreboard+SVA | un hueco interpolable de mas | [SVA] a_interp_nbad violada t=2062025000
+valida_ignora_causas | KILLED | scoreboard+SVA | win_valid ignora cause_acc | [SVA] a_valid_clean violada t=11555000
+interp_flag_siempre_0 | KILLED | scoreboard+SVA | win_interp nunca se activa | [SVA] a_clean_nbad violada t=2050505000
+gap_sin_causa | KILLED | scoreboard+SVA | ventana descartada por huecos sin C_GAP | [TB][ERR][t01_reset_y_adc_parado] t=3005000 ventana #0 win_cause=0100000 esperado=0100100
+nbad_solo_huecos | KILLED | scoreboard | win_nbad solo cuenta huecos | [TB][ERR][t01_reset_y_adc_parado] t=11555000 ventana #3 win_nbad=0 esperado=11
+offset_sin_invertir | KILLED | scoreboard+SVA | conversion de offset sin invertir el MSB | [SVA] a_accept_data violada t=8895000
+ventana_cierra_antes | KILLED | scoreboard+SVA | la ventana se cierra con WIN_N-1 slots | [SVA] cierre_ventana_slot_count violada t=2755000
+miss_leadoff_ignorado | KILLED | scoreboard | el lead-off visto en un slot missing se ignora | [TB][ERR][t08_leadoff] t=18077525000 ventana #11 win_valid=1 esperado=0 (cause dut=0000000 exp=0100010)
+tmr_reset_cero | KILLED | scoreboard | tmr arranca en 0 tras el reset (la 1.a muestra pronto seria 'duplicado') | [TB][ERR][t01_reset_y_adc_parado] t=8810000 1 ventana(s) esperadas no llegaron
+warmup_cuenta_de_menos | KILLED | scoreboard+SVA | el calentamiento acaba un slot antes | [SVA] a_warm_cnt violada t=7315000
+recov_sale_antes | KILLED | scoreboard+SVA | la recuperacion acaba un slot antes | [SVA] a_recov_cnt violada t=11065000
+run_flat_sin_saturar | KILLED | scoreboard+SVA | el contador de repeticiones no satura (da la vuelta) | [SVA] a_run_range violada t=18116605000
+miss_run_sin_saturar | KILLED | scoreboard+SVA | el contador de huecos seguidos no satura (da la vuelta) | [SVA] a_missrun_range violada t=1315000
+EQUIV_run_en_hueco_a_cero | SOBREVIVE |  | (EQUIVALENTE esperado) en un hueco 'run' se pone a 0 en vez de mantenerse | 

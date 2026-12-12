@@ -1,0 +1,7 @@
+# tipo | regex sobre "fichero:linea [objeto]" | justificacion
+# (cada exclusion DEBE justificar por que el punto es inalcanzable por construccion)
+# @LINE(texto) se sustituye por el numero de la linea del RTL que contiene ese texto.
+line   | ecg_hpf\.sv:@LINE(default: st <= S_IDLE) \[case\]$ | rama `default` de la FSM (estados 7): inalcanzable (a_fsm_legal lo comprueba cada ciclo con SVA). Codigo defensivo; solo se cubriria inyectando un fallo (force)
+toggle | \[win_data\[\d+\]\[\d+\]\]                      | Verilator 5.020 no instrumenta bien el toggle de PUERTOS DE ENTRADA que son arrays desempaquetados. Los datos SI llegan y cambian: toda la senal interna x_sel (mux de win_data[idx]) tiene 100 % de toggle, y el scoreboard compara bit a bit
+toggle | \[opb\[15\]\]                                      | bit de signo del operando de coeficiente: B0, D1 y E2 son positivos -> constante 0 por construccion
+toggle | \[opb\[4\]\]                                       | el bit 4 de los tres coeficientes de diseno (16239=0x3F6F, 18634=0x48CA, 18470=0x4826) vale 0: constante por el valor de los coeficientes (con otros coeficientes cambiaria)

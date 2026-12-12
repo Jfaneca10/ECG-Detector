@@ -1,0 +1,17 @@
+# Verilator / simulación
+obj_dir/
+*.vcd
+*.fst
+*.dat
+*.log
+*.o
+*.d
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Editor
+.vscode/
+*.swp
+# Claude Code: ajustes locales (los agentes en .claude/agents SÍ se suben)
+.claude/settings.local.json
